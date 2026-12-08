@@ -3,11 +3,13 @@
 import Image from "next/image";
 // import { useRef, useState } from "react";
 // import { useInView } from "motion/react";
-import { usePathname } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 
 export const Footer = () => {
   const t = useTranslations("Footer");
+  // The legal link labels already exist in the translation service under LumaFooter.
+  const tLegal = useTranslations("LumaFooter");
   // const [isOpen, setIsOpen] = useState(false);
 
   // const imageComp = useRef(null);
@@ -26,6 +28,23 @@ export const Footer = () => {
       <div className="w-full py-6 lg:pt-20 lg:pb-30 px-1 lg:px-28 bg-footer">
         <div className="flex flex-col items-center justify-start w-full max-w-335.5 px-2">
           <div className="flex flex-col w-full gap-y-2.5 lg:gap-y-10">
+            <nav
+              aria-label={tLegal("navLabel")}
+              className="flex flex-row flex-wrap items-center gap-x-6 gap-y-1 border-b border-primary-red-pink-light-active pb-3 lg:gap-x-10 lg:pb-6"
+            >
+              <Link
+                href="/terms-of-service"
+                className="font-inter text-[10px] lg:text-sm font-bold text-black hover:text-primary-pink"
+              >
+                {tLegal("termsOfUse")}
+              </Link>
+              <Link
+                href="/privacy-policy"
+                className="font-inter text-[10px] lg:text-sm font-bold text-black hover:text-primary-pink"
+              >
+                {tLegal("privacyPolicy")}
+              </Link>
+            </nav>
             <Image
               src="/images/restore-logo.webp"
               alt={t("restoreLogAlt")}
